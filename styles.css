@@ -1,0 +1,343 @@
+/* Teams-like styling for bot interface preview */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.teams-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.teams-header {
+    background: #464775;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.teams-header h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.teams-header p {
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.chat-container {
+    padding: 20px;
+    background: #f3f2f1;
+    min-height: 500px;
+}
+
+.bot-message {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.adaptive-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #6264a7;
+    max-width: 600px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.adaptive-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.success-card {
+    border-left-color: #13aa52;
+}
+
+.card-header {
+    background: #f8f9fa;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e1e5e9;
+}
+
+.card-header h2 {
+    color: #323130;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body p {
+    color: #605e5c;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.info-section h3 {
+    color: #323130;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.info-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.info-section li {
+    color: #605e5c;
+    margin-bottom: 4px;
+    padding-left: 16px;
+    position: relative;
+}
+
+.info-section li:before {
+    content: "•";
+    color: #6264a7;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: #323130;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.status-dropdown, .text-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e1e5e9;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.status-dropdown:focus, .text-input:focus {
+    outline: none;
+    border-color: #6264a7;
+}
+
+.custom-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.custom-status-btn {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.custom-status-btn:hover {
+    border-color: #6264a7;
+    background: #f8f9ff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(98, 100, 167, 0.2);
+}
+
+.custom-status-btn .emoji {
+    font-size: 20px;
+    margin-right: 12px;
+}
+
+.custom-status-btn .text {
+    color: #323130;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.card-actions {
+    padding: 16px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e1e5e9;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.action-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.action-button.primary {
+    background: #6264a7;
+    color: white;
+}
+
+.action-button.primary:hover {
+    background: #5558a3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(98, 100, 167, 0.3);
+}
+
+.action-button.secondary {
+    background: white;
+    color: #6264a7;
+    border: 2px solid #6264a7;
+}
+
+.action-button.secondary:hover {
+    background: #6264a7;
+    color: white;
+}
+
+.status-info {
+    background: #f0fff4;
+    border: 1px solid #c6f6d5;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.status-info p {
+    margin-bottom: 8px;
+    color: #2d3748;
+}
+
+.status-info p:last-child {
+    margin-bottom: 0;
+}
+
+.note {
+    background: #fff5e6;
+    border: 1px solid #ffd580;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+.note small {
+    color: #744210;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.demo-controls {
+    background: #464775;
+    padding: 20px;
+    border-top: 1px solid #e1e5e9;
+}
+
+.demo-controls h3 {
+    color: white;
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.demo-controls button {
+    background: white;
+    color: #464775;
+    border: none;
+    padding: 8px 16px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.demo-controls button:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .custom-status-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-actions {
+        flex-direction: column;
+    }
+    
+    .action-button {
+        width: 100%;
+    }
+}
+
+/* Animation for card transitions */
+.adaptive-card {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Success animation */
+.success-card {
+    animation: successPulse 0.5s ease-out;
+}
+
+@keyframes successPulse {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

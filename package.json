@@ -1,0 +1,29 @@
+{
+  "name": "teams-status-bot",
+  "version": "1.0.0",
+  "description": "Microsoft Teams bot for setting custom status",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "microsoft-teams",
+    "bot",
+    "status",
+    "teams-app"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "botbuilder": "^4.21.1",
+    "restify": "^11.1.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

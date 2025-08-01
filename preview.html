@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams Status Bot - Interface Preview</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="teams-container">
+        <div class="teams-header">
+            <h1>🤖 Teams Status Bot Preview</h1>
+            <p>This shows exactly how the bot will look in Microsoft Teams</p>
+        </div>
+
+        <div class="chat-container">
+            <!-- Welcome Card -->
+            <div class="bot-message" id="welcomeCard">
+                <div class="adaptive-card">
+                    <div class="card-header">
+                        <h2>Teams Status Bot</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>I can help you set custom status in Microsoft Teams!</p>
+                        
+                        <div class="info-section">
+                            <h3>Available commands:</h3>
+                            <ul>
+                                <li><strong>status</strong> - Set your Teams status</li>
+                                <li><strong>custom</strong> - Choose from custom status options</li>
+                                <li><strong>help</strong> - Show this help message</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-button primary" onclick="showStatusCard()">Set Status</button>
+                        <button class="action-button secondary" onclick="showCustomCard()">Custom Status</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Selection Card -->
+            <div class="bot-message hidden" id="statusCard">
+                <div class="adaptive-card">
+                    <div class="card-header">
+                        <h2>Set Your Status</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>Choose your current status:</p>
+                        
+                        <div class="form-group">
+                            <label for="statusSelect">Status:</label>
+                            <select id="statusSelect" class="status-dropdown">
+                                <option value="Available">Available</option>
+                                <option value="Busy">Busy</option>
+                                <option value="DoNotDisturb">Do not disturb</option>
+                                <option value="BeRightBack">Be right back</option>
+                                <option value="Away">Away</option>
+                                <option value="Offline">Offline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-button primary" onclick="updateStatus()">Update Status</button>
+                        <button class="action-button secondary" onclick="showWelcomeCard()">Back</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Status Card -->
+            <div class="bot-message hidden" id="customCard">
+                <div class="adaptive-card">
+                    <div class="card-header">
+                        <h2>Quick Custom Status</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>Select a preset custom status:</p>
+                        
+                        <div class="custom-status-grid">
+                            <button class="custom-status-btn" onclick="setCustomStatus('🍽️ Lunch', 'Lunch')">
+                                <span class="emoji">🍽️</span>
+                                <span class="text">Lunch</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('☕ Tea Break', 'Tea Break')">
+                                <span class="emoji">☕</span>
+                                <span class="text">Tea Break</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('☕ Coffee Break', 'Coffee Break')">
+                                <span class="emoji">☕</span>
+                                <span class="text">Coffee Break</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('🚶 Break', 'Break')">
+                                <span class="emoji">🚶</span>
+                                <span class="text">Break</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('📞 In Call', 'In Call')">
+                                <span class="emoji">📞</span>
+                                <span class="text">In Call</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('💡 Focus', 'Focus')">
+                                <span class="emoji">💡</span>
+                                <span class="text">Focus</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('🏠 WFH', 'Working from Home')">
+                                <span class="emoji">🏠</span>
+                                <span class="text">WFH</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('🤒 Sick', 'Sick')">
+                                <span class="emoji">🤒</span>
+                                <span class="text">Sick</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('🎓 Training', 'Training')">
+                                <span class="emoji">🎓</span>
+                                <span class="text">Training</span>
+                            </button>
+                            <button class="custom-status-btn" onclick="setCustomStatus('🚗 Commuting', 'Commuting')">
+                                <span class="emoji">🚗</span>
+                                <span class="text">Commuting</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-button secondary" onclick="showWelcomeCard()">Back</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation Card -->
+            <div class="bot-message hidden" id="confirmationCard">
+                <div class="adaptive-card success-card">
+                    <div class="card-header">
+                        <h2>✅ Status Updated!</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="status-info">
+                            <p><strong>Status:</strong> <span id="confirmedStatus">Busy</span></p>
+                        </div>
+                        <div class="note">
+                            <small>📝 Note: This is a preview. In the actual Teams bot, your status will be updated in Microsoft Teams.</small>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-button primary" onclick="showWelcomeCard()">Set Another Status</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-controls">
+            <h3>🎮 Demo Controls</h3>
+            <button onclick="showWelcomeCard()">Welcome Message</button>
+            <button onclick="showStatusCard()">Status Selection</button>
+            <button onclick="showCustomCard()">Custom Status</button>
+            <button onclick="showConfirmation('Demo Status', 'Demo message')">Confirmation</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
